@@ -1,0 +1,558 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7680px · 官方网站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', 'Heiti SC', 'SimHei', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff; /* 默认白色装饰 */
+            color: #1a1a1a;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.6;
+        }
+
+        /* 节日主题装饰 —— 通过 body 上的 class 控制背景/点缀色 */
+        body.theme-birthday {
+            background-color: #fff5f7; /* 生日粉白 */
+            background-image: radial-gradient(circle at 20% 30%, rgba(255, 220, 230, 0.4) 0%, transparent 30%),
+                              radial-gradient(circle at 90% 70%, rgba(255, 200, 215, 0.3) 0%, transparent 35%);
+        }
+        body.theme-spring {
+            background-color: #fff9ef; /* 春节暖白 */
+            background-image: radial-gradient(circle at 10% 20%, rgba(255, 230, 180, 0.5) 0%, transparent 40%),
+                              radial-gradient(circle at 85% 60%, rgba(255, 215, 140, 0.3) 0%, transparent 35%);
+        }
+        body.theme-national {
+            background-color: #fef7f2; /* 国庆红白 */
+            background-image: radial-gradient(circle at 15% 40%, rgba(255, 210, 200, 0.4) 0%, transparent 35%),
+                              radial-gradient(circle at 80% 80%, rgba(255, 190, 180, 0.3) 0%, transparent 40%);
+        }
+
+        /* 顶部倒计时/节日横幅 */
+        .festival-banner {
+            background: rgba(0, 0, 0, 0.03);
+            padding: 0.75rem 1.5rem;
+            text-align: center;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            color: #333;
+            transition: background 0.3s;
+        }
+        body.theme-birthday .festival-banner {
+            background: rgba(255, 200, 220, 0.2);
+            border-bottom-color: rgba(220, 120, 140, 0.2);
+        }
+        body.theme-spring .festival-banner {
+            background: rgba(255, 220, 160, 0.2);
+            border-bottom-color: rgba(200, 150, 60, 0.2);
+        }
+        body.theme-national .festival-banner {
+            background: rgba(255, 200, 180, 0.2);
+            border-bottom-color: rgba(200, 100, 80, 0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 3rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* 头部社群名称 */
+        .site-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-top: 0.5rem;
+        }
+        .site-header h1 {
+            font-size: 3rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            color: #111;
+        }
+        .site-header .subhead {
+            font-size: 1.1rem;
+            color: #555;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* 通用卡片样式 */
+        .card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(2px);
+            border-radius: 20px;
+            padding: 2rem 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: box-shadow 0.2s, background 0.3s;
+        }
+        body.theme-birthday .card { background: rgba(255, 245, 248, 0.85); }
+        body.theme-spring .card { background: rgba(255, 250, 240, 0.85); }
+        body.theme-national .card { background: rgba(255, 248, 245, 0.85); }
+
+        .card h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border-left: 6px solid #1a1a1a;
+            padding-left: 1rem;
+            letter-spacing: 0.5px;
+        }
+        body.theme-birthday .card h2 { border-left-color: #d96b8a; }
+        body.theme-spring .card h2 { border-left-color: #d99b4a; }
+        body.theme-national .card h2 { border-left-color: #c25b4a; }
+
+        /* 介绍模块 */
+        .intro-text {
+            font-size: 1.15rem;
+            margin-bottom: 1.8rem;
+            line-height: 1.8;
+            color: #2a2a2a;
+        }
+        .intro-detail {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem 3rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+        }
+        .intro-detail p {
+            font-size: 1.05rem;
+            color: #3a3a3a;
+        }
+        .intro-detail strong {
+            font-weight: 600;
+            color: #111;
+            margin-right: 0.5rem;
+        }
+        .intro-detail a {
+            color: #0066cc;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border 0.2s;
+        }
+        .intro-detail a:hover {
+            border-bottom-color: #0066cc;
+        }
+
+        /* 公告模块 */
+        .announcement-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .announcement-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.25rem;
+            font-weight: 500;
+            padding: 0.5rem 0;
+        }
+        .badge-new {
+            background: #1a1a1a;
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+
+        /* 作品模块 */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        .gallery-item {
+            aspect-ratio: 1 / 1;
+            background-color: #f2f2f2;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.2s;
+            background: #eaeaea;
+        }
+        /* 图片加载失败时的占位 */
+        .gallery-item img:not([src]), .gallery-item img[src=""] {
+            opacity: 0;
+        }
+        .gallery-item::before {
+            content: "📷";
+            font-size: 2rem;
+            color: #aaa;
+            position: absolute;
+            pointer-events: none;
+        }
+        .gallery-item {
+            position: relative;
+        }
+        .gallery-item img {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 节日模块 */
+        .festival-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem 3rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+        .festival-item {
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .festival-item .icon {
+            font-size: 1.4rem;
+        }
+        .countdown-box {
+            background: rgba(0, 0, 0, 0.02);
+            border-radius: 18px;
+            padding: 1.8rem 2rem;
+            border: 1px dashed rgba(0, 0, 0, 0.1);
+            font-size: 1.3rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .countdown-label {
+            font-size: 1.1rem;
+            color: #444;
+            font-weight: 400;
+            margin-right: 1rem;
+        }
+        .countdown-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #111;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 0.15rem 1rem;
+            border-radius: 60px;
+            letter-spacing: 1px;
+        }
+        .today-message {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #111;
+            background: rgba(255, 230, 200, 0.7);
+            padding: 0.3rem 1.5rem;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            margin-top: 1rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            .site-header h1 { font-size: 2.2rem; }
+            .container { padding: 1.5rem 1rem; }
+            .card { padding: 1.5rem 1.2rem; }
+            .card h2 { font-size: 1.5rem; }
+            .intro-detail { flex-direction: column; gap: 0.8rem; }
+            .countdown-box { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+            .countdown-value { font-size: 1.5rem; }
+            .festival-list { gap: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部节日装饰/倒计时横幅 -->
+    <div class="festival-banner" id="festivalBanner">
+        正在读取北京时间 · 节日装饰与倒计时
+    </div>
+
+    <div class="container">
+        <!-- 头部 -->
+        <header class="site-header">
+            <h1>7680px</h1>
+            <div class="subhead">PHOTOGRAPHY FOR EVERYONE</div>
+        </header>
+
+        <!-- 1. 介绍模块 -->
+        <section class="card" id="intro">
+            <h2>介绍</h2>
+            <p class="intro-text">
+                7680px摄影是一个面向全体摄影爱好者的社群，其目标是推动摄影事业发展，以及消除摄影歧视。
+            </p>
+            <div class="intro-detail">
+                <p><strong>创立时间：</strong> 2026年7月16日</p>
+                <p><strong>联系我们：</strong> <a href="mailto:photography7680px@outlook.com">photography7680px@outlook.com</a></p>
+            </div>
+        </section>
+
+        <!-- 2. 公告模块 -->
+        <section class="card" id="announcement">
+            <h2>公告</h2>
+            <div class="announcement-content">
+                <div class="announcement-item">
+                    <span class="badge-new">NEW</span>
+                    <span>7680px官网正式上线</span>
+                </div>
+                <div class="announcement-item">
+                    <span class="badge-new">NEW</span>
+                    <span>社群开展用相机庆祝新年活动</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 社群作品模块 -->
+        <section class="card" id="works">
+            <h2>社群作品</h2>
+            <div class="gallery" id="galleryContainer">
+                <!-- 由 JS 动态生成 001~006 图片 -->
+            </div>
+        </section>
+
+        <!-- 4. 节日搜索机模块 -->
+        <section class="card" id="festival">
+            <h2>节日搜索机</h2>
+            <div class="festival-list">
+                <div class="festival-item"><span class="icon">🎂</span> 生日（7.16）</div>
+                <div class="festival-item"><span class="icon">🧧</span> 中国农历新年</div>
+                <div class="festival-item"><span class="icon">🇨🇳</span> 中国国庆</div>
+            </div>
+            <div class="countdown-box" id="countdownBox">
+                <span class="countdown-label">最近的节日：</span>
+                <span class="countdown-value" id="countdownDisplay">计算中...</span>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        © 2026 7680px摄影 · 推动摄影事业发展，消除摄影歧视
+    </footer>
+
+    <script>
+        (function() {
+            // ---------- 1. 动态生成作品图片 001~006.jpg ----------
+            const gallery = document.getElementById('galleryContainer');
+            if (gallery) {
+                for (let i = 1; i <= 6; i++) {
+                    const num = String(i).padStart(3, '0');
+                    const div = document.createElement('div');
+                    div.className = 'gallery-item';
+                    const img = document.createElement('img');
+                    img.src = `PHOTOS/${num}.jpg`;
+                    img.alt = `摄影作品 ${num}`;
+                    img.loading = 'lazy';
+                    // 图片加载失败时移除背景占位符影响，保留背景色和📷
+                    img.onerror = function() {
+                        this.style.opacity = '0';
+                    };
+                    img.onload = function() {
+                        this.style.opacity = '1';
+                    };
+                    div.appendChild(img);
+                    gallery.appendChild(div);
+                }
+            }
+
+            // ---------- 2. 节日倒计时 & 装饰逻辑（基于北京时间） ----------
+            // 获取北京时间的 Date 对象 (UTC+8)
+            function getBeijingDate() {
+                const now = new Date();
+                // 当前 UTC 时间 + 8 小时 = 北京时间
+                const beijingTime = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (8 * 3600000));
+                return beijingTime;
+            }
+
+            // 获取北京时间今天0点 (用于计算天数差异)
+            function getBeijingTodayStart() {
+                const bj = getBeijingDate();
+                return new Date(bj.getFullYear(), bj.getMonth(), bj.getDate());
+            }
+
+            // 获取农历新年的公历日期 (简化算法，基于春节日期表 2020-2035)
+            // 返回 Date 对象 (年,月,日) 的月份从0开始
+            function getLunarNewYearDate(year) {
+                // 春节公历日期表 (2020-2035) [月, 日] 月份1-12
+                const springFestivalMap = {
+                    2020: [1, 25], 2021: [2, 12], 2022: [2, 1], 2023: [1, 22], 2024: [2, 10],
+                    2025: [1, 29], 2026: [2, 17], 2027: [2, 6], 2028: [1, 26], 2029: [2, 13],
+                    2030: [2, 3], 2031: [1, 23], 2032: [2, 11], 2033: [1, 31], 2034: [2, 19],
+                    2035: [2, 8]
+                };
+                if (springFestivalMap[year]) {
+                    const [month, day] = springFestivalMap[year];
+                    return new Date(year, month - 1, day);
+                }
+                // 如果不在表中，粗略回退：默认2月1日（避免报错）
+                console.warn('农历新年日期未收录，使用默认日期');
+                return new Date(year, 1, 1);
+            }
+
+            // 获取国庆节 (10月1日)
+            function getNationalDayDate(year) {
+                return new Date(year, 9, 1); // 月份0索引，9=10月
+            }
+
+            // 获取生日 (7月16日)
+            function getBirthdayDate(year) {
+                return new Date(year, 6, 16); // 6=7月
+            }
+
+            // 获取某个日期所在年份的节日列表 (包含过去和未来的节日)
+            function getFestivalsForYear(year) {
+                return [
+                    { name: '生日', date: getBirthdayDate(year), theme: 'birthday', icon: '🎂' },
+                    { name: '中国农历新年', date: getLunarNewYearDate(year), theme: 'spring', icon: '🧧' },
+                    { name: '中国国庆', date: getNationalDayDate(year), theme: 'national', icon: '🇨🇳' }
+                ];
+            }
+
+            // 核心：计算最近的节日（基于北京时间今天）
+            function updateFestivalInfo() {
+                const todayStart = getBeijingTodayStart(); // 今天0点
+                const currentYear = todayStart.getFullYear();
+
+                // 收集今年和明年的节日（处理跨年倒计时）
+                let allFestivals = [];
+                const yearsToConsider = [currentYear, currentYear + 1];
+                yearsToConsider.forEach(y => {
+                    allFestivals = allFestivals.concat(getFestivalsForYear(y));
+                });
+
+                // 过滤掉已经过去的节日（基于今天0点比较）
+                // 但保留今天（如果是节日当天，date 与 todayStart 相等）
+                // 注意：节日日期也是0点，所以我们比较时间戳
+                const upcomingFestivals = allFestivals.filter(f => f.date.getTime() >= todayStart.getTime());
+
+                // 如果过滤后为空（极罕见），回退到所有节日中找最近的（不过逻辑上明年节日肯定在）
+                if (upcomingFestivals.length === 0) {
+                    // 直接取明年所有节日
+                    upcomingFestivals.push(...getFestivalsForYear(currentYear + 1));
+                }
+
+                // 按日期排序，找最近的
+                upcomingFestivals.sort((a, b) => a.date - b.date);
+                const nearest = upcomingFestivals[0];
+
+                // 计算天数差 (北京时间今天0点 与 节日0点)
+                const diffTime = nearest.date.getTime() - todayStart.getTime();
+                const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24)); // 整数天
+
+                // 判断今天是否就是节日当天 (diffDays === 0)
+                const isToday = (diffDays === 0);
+
+                // --- 更新倒计时显示 ---
+                const countdownDisplay = document.getElementById('countdownDisplay');
+                const countdownBox = document.getElementById('countdownBox');
+                const festivalBanner = document.getElementById('festivalBanner');
+
+                // 清除之前可能添加的 today 样式 (如果有)
+                // 我们直接重新构造 countdownBox 内部内容，避免样式冲突
+                if (isToday) {
+                    countdownBox.innerHTML = `
+                        <span class="countdown-label">${nearest.name}</span>
+                        <span class="today-message">就是今天！</span>
+                    `;
+                    festivalBanner.textContent = `${nearest.icon} 今天是 ${nearest.name}！${nearest.icon}`;
+                } else {
+                    countdownBox.innerHTML = `
+                        <span class="countdown-label">最近的节日：${nearest.name}</span>
+                        <span class="countdown-value">${diffDays} 天</span>
+                    `;
+                    festivalBanner.textContent = `${nearest.icon} 距离 ${nearest.name} 还有 ${diffDays} 天 ${nearest.icon}`;
+                }
+
+                // --- 根据节日临近日规则切换装饰主题 ---
+                // 节日前2个月为临近日，默认白色，否则主题色
+                // 规则：如果距离节日天数 <= 60天 (约2个月) 或者 就是节日当天，应用主题
+                // 注意：春节使用农历，但这里我们已经换算成公历，所以直接用 diffDays 判断即可
+                // 另外生日、国庆同理。
+                // 但注意：如果今天已经过了某个节日，接下来最近的是明年节日，diffDays 会较大(>60)，则默认白色。
+                // 对于临近规则，我们希望从节日前60天开始装饰，直到节日当天（含）。
+                const isNear = (diffDays <= 60 && diffDays >= 0); // 包括当天
+
+                // 移除所有主题类
+                document.body.classList.remove('theme-birthday', 'theme-spring', 'theme-national');
+
+                if (isNear && nearest) {
+                    // 根据最近节日的theme添加对应的body类
+                    if (nearest.theme === 'birthday') {
+                        document.body.classList.add('theme-birthday');
+                    } else if (nearest.theme === 'spring') {
+                        document.body.classList.add('theme-spring');
+                    } else if (nearest.theme === 'national') {
+                        document.body.classList.add('theme-national');
+                    }
+                } else {
+                    // 默认白色装饰 (不添加任何主题类)
+                    // 已经移除了所有类，body背景为白色
+                }
+
+                // 额外细节：如果今天是节日，强制应用对应主题（以防diffDays=0被isNear包含，但逻辑已包含）
+                // 但上述逻辑isNear包含0，所以没问题。
+            }
+
+            // 初始化：更新节日信息
+            updateFestivalInfo();
+
+            // 可选：每30分钟更新一次倒计时 (因为跨天可能变化)
+            // 使用 setInterval 每分钟检查一下，但为了性能，可以每30分钟更新
+            // 另外在页面可见性变化时也更新
+            setInterval(updateFestivalInfo, 30 * 60 * 1000); // 30分钟
+
+            // 监听页面可见性变化，当页面重新可见时刷新时间 (用户切换标签页回来)
+            document.addEventListener('visibilitychange', function() {
+                if (!document.hidden) {
+                    updateFestivalInfo();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
